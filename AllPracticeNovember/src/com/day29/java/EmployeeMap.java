@@ -1,5 +1,6 @@
 package com.day29.java;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -38,6 +39,22 @@ public class EmployeeMap {
 
 		// Display all employees
 		// map.forEach((id, employee) -> System.out.println(id + " : " + employee));
+
+		
+		// Find employee with highest salary
+
+		Employee emp = map.values().stream()
+				.max(Comparator.comparing(Employee::getSalary))
+				.orElse(null);
+
+		System.out.println("Highest Salary Employee:");
+
+		if (emp != null) {
+			System.out.println("ID         : " + emp.getId());
+			System.out.println("Name       : " + emp.getName());
+			System.out.println("Salary     : " + emp.getSalary());
+			System.out.println("Department : " + emp.getDepartment());
+		}
 
 		
 		
