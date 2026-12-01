@@ -91,7 +91,20 @@ public class EmployeeMap {
 //      }
 
 		
-      
+		// Find employees earning salary greater than 50000
+
+//      map.values()
+//         .stream()
+//         .filter(emp -> emp.getSalary() > 50000)
+//         .forEach(emp -> System.out.println(
+//                 emp.getId() + " | " +
+//                 emp.getName() + " | " +
+//                 emp.getSalary() + " | " +
+//                 emp.getDepartment()
+//         ));
+//		
+
+		
       
 	}
 }
