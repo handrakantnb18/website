@@ -2,7 +2,7 @@ package com.product.application.day1.product;
 
 import java.util.HashMap;
 
- //Write a Java program to count the frequency of each character in a string
+ // Write a Java program to count the frequency of each character in a string
 
 public class CharacterFrequency {
 
