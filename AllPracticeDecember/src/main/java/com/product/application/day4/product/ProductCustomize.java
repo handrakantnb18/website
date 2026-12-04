@@ -56,18 +56,30 @@ public class ProductCustomize {
         
 		// Find average product price city-wise
 		
-		 Map<String, Double> averagePrice = map.values()
+//		 Map<String, Double> averagePrice = map.values()
+//	                .stream()
+//	                .collect(Collectors.groupingBy(
+//	                        Product::getCity,
+//	                        Collectors.averagingDouble(Product::getPrice)
+//	                ));
+//
+//	        averagePrice.forEach((city, avg) ->
+//	                System.out.println(city + " = " + avg)
+//	        );
+	        
+	        // Find the second-highest product price
+	        
+		 Optional<Double> secondHighest = map.values()
 	                .stream()
-	                .collect(Collectors.groupingBy(
-	                        Product::getCity,
-	                        Collectors.averagingDouble(Product::getPrice)
-	                ));
+	                .map(Product::getPrice)
+	                .distinct()
+	                .sorted(Comparator.reverseOrder())
+	                .skip(1)
+	                .findFirst();
 
-	        averagePrice.forEach((city, avg) ->
-	                System.out.println(city + " = " + avg)
+	        secondHighest.ifPresent(price ->
+	                System.out.println("Second Highest Price: " + price)
 	        );
-	        
-	        
 		
 	}
 }
