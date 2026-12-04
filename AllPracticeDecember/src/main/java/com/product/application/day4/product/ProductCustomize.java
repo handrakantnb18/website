@@ -30,10 +30,17 @@ public class ProductCustomize {
 
 		// Create 10 Product objects using HashMap
 		
-		map.forEach((k, v) -> System.out.println(v));
+		// map.forEach((k, v) -> System.out.println(v));
 
+		// Find products with price greater than 10,000 using Java 8 Streams
 		
-		
+		 map.values().stream()
+         .filter(p -> p.getPrice() > 10000)
+         .forEach(p -> System.out.println(
+                 p.getPname() + " - " + p.getPrice()
+         ));
+		 
+		 
 		
 	}
 }
