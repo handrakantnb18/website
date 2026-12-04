@@ -34,13 +34,25 @@ public class ProductCustomize {
 
 		// Find products with price greater than 10,000 using Java 8 Streams
 		
-		 map.values().stream()
-         .filter(p -> p.getPrice() > 10000)
-         .forEach(p -> System.out.println(
-                 p.getPname() + " - " + p.getPrice()
-         ));
+//		 map.values().stream()
+//         .filter(p -> p.getPrice() > 10000)
+//         .forEach(p -> System.out.println(
+//                 p.getPname() + " - " + p.getPrice()
+//         ));
 		 
-		 
+		 // Find the product with the highest price
+		
+		Optional<Product> highestPrice = map.values()
+                .stream()
+                .max(Comparator.comparing(Product::getPrice));
+
+        highestPrice.ifPresent(p ->
+                System.out.println(
+                        p.getPname() + " - " + p.getPrice()
+                )
+        );
+		
+        
 		
 	}
 }
