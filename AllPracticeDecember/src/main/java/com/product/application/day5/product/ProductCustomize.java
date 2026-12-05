@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.product.application.day4.product.Product;
 
@@ -49,17 +50,30 @@ public class ProductCustomize {
 		
  // Find the product with the highest price
 		
-		Optional<Product> highestPrice = map.values()
-                .stream()
-                .max(Comparator.comparing(Product::getPrice));
-
-        highestPrice.ifPresent(p ->
-                System.out.println(
-                        p.getPname() + " - " + p.getPrice()
-                )
-        );
+//		Optional<Product> highestPrice = map.values()
+//                .stream()
+//                .max(Comparator.comparing(Product::getPrice));
+//
+//        highestPrice.ifPresent(p ->
+//                System.out.println(
+//                        p.getPname() + " - " + p.getPrice()
+//                )
+//        );
 	
 		
+		// Find average product price city-wise
+		
+		 Map<String, Double> averagePrice = map.values()
+	                .stream()
+	                .collect(Collectors.groupingBy(
+	                        Product::getCity,
+	                        Collectors.averagingDouble(Product::getPrice)
+	                ));
+
+	        averagePrice.forEach((city, avg) ->
+	                System.out.println(city + " = " + avg)
+	        );
+	
 		
 		
 	}
