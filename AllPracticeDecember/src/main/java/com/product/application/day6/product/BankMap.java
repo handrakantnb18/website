@@ -103,16 +103,22 @@ public class BankMap {
 
 		// Find Average Bank Balance City-Wise Using Java 8 Streams
 
-		Map<String, Double> averageBalanceCityWise = 
-				map.values()
-				.stream()
-				.collect(Collectors.groupingBy
-						(Bank::getCity, Collectors.averagingDouble
-								(Bank::getBalance)));
+//		Map<String, Double> averageBalanceCityWise = 
+//				map.values()
+//				.stream()
+//				.collect(Collectors.groupingBy
+//						(Bank::getCity, Collectors.averagingDouble
+//								(Bank::getBalance)));
+//
+//		averageBalanceCityWise.forEach((city, average) -> 
+//		System.out.println(city + " : " + average));
 
-		averageBalanceCityWise.forEach((city, average) -> 
-		System.out.println(city + " : " + average));
-
+		// Find Banks Having Balance Greater Than ₹50,000 Using Java 8 Streams
+		
+		map.values()
+		   .stream()
+		   .filter(bank -> bank.getBalance() > 50000)
+		   .forEach(System.out::println);
 		
 		
 		
