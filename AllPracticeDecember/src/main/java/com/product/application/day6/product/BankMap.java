@@ -40,7 +40,18 @@ public class BankMap {
 
 		// Display all Bank objects
 
-		map.forEach((key, value) -> System.out.println(key + " : " + value));
+		// map.forEach((key, value) -> System.out.println(key + " : " + value));
 
+		// Find Bank with Highest Balance using Java 8 Streams
+		
+		Optional<Bank> highestBalance = map.values()
+		        .stream()
+		        .max(Comparator.comparingDouble(Bank::getBalance));
+
+		highestBalance.ifPresent(System.out::println);
+		
+		
+		
+		
 	}
 }
