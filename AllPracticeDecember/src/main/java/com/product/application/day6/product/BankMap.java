@@ -115,11 +115,19 @@ public class BankMap {
 
 		// Find Banks Having Balance Greater Than ₹50,000 Using Java 8 Streams
 		
-		map.values()
-		   .stream()
-		   .filter(bank -> bank.getBalance() > 50000)
-		   .forEach(System.out::println);
+//		map.values()
+//		   .stream()
+//		   .filter(bank -> bank.getBalance() > 50000)
+//		   .forEach(System.out::println);
 		
+		// Count Banks Having Balance Greater Than ₹50,000
+		
+		long count = map.values()
+		        .stream()
+		        .filter(bank -> bank.getBalance() > 50000)
+		        .count();
+
+		System.out.println("Total Banks: " + count);
 		
 		
 	}
