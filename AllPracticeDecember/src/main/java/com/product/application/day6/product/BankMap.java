@@ -43,14 +43,23 @@ public class BankMap {
 		// map.forEach((key, value) -> System.out.println(key + " : " + value));
 
 		// Find Bank with Highest Balance using Java 8 Streams
-		
-		Optional<Bank> highestBalance = map.values()
-		        .stream()
-		        .max(Comparator.comparingDouble(Bank::getBalance));
 
-		highestBalance.ifPresent(System.out::println);
-		
-		
+//		Optional<Bank> highestBalance = map.values()
+//				.stream()
+//				.max(Comparator.comparingDouble
+//						(Bank::getBalance));
+//
+//		highestBalance.ifPresent(System.out::println);
+
+		// Find Bank with Lowest Balance using Java 8 Streams
+
+		Optional<Bank> lowestBalance = map.values()
+				.stream()
+				.min(Comparator.comparingDouble
+						(Bank::getBalance));
+
+		lowestBalance.ifPresent(System.out::println);
+
 		
 		
 	}
