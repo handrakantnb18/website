@@ -87,11 +87,19 @@ public class BankMap {
 		
 		// Sort Banks by Balance Ascending Using Java 8 Streams
 		
+//		map.values()
+//		   .stream()
+//		   .sorted(Comparator.comparingDouble(Bank::getBalance))
+//		   .forEach(System.out::println);
+		
+		
+		// Sort Banks by Balance Descending
+		
 		map.values()
 		   .stream()
-		   .sorted(Comparator.comparingDouble(Bank::getBalance))
+		   .sorted(Comparator.comparingDouble(Bank::getBalance)
+		           .reversed())
 		   .forEach(System.out::println);
-		
 		
 		
 	}
