@@ -1,6 +1,7 @@
 package com.product.application.day6.product;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class BankMap {
 
@@ -73,9 +74,9 @@ public class BankMap {
 //
 //		secondHighestBalance.ifPresent(System.out::println);
 
-		
-		// use distinct() before sorted() when finding the second-highest salary or balance
-		
+		// use distinct() before sorted() when finding the second-highest salary or
+		// balance
+
 //		Optional<Bank> secondHighestBank = map.values()
 //		        .stream()
 //		        .sorted(Comparator.comparingDouble(Bank::getBalance)
@@ -84,22 +85,35 @@ public class BankMap {
 //		        .findFirst();
 //
 //		secondHighestBank.ifPresent(System.out::println);
-		
+
 		// Sort Banks by Balance Ascending Using Java 8 Streams
-		
+
 //		map.values()
 //		   .stream()
 //		   .sorted(Comparator.comparingDouble(Bank::getBalance))
 //		   .forEach(System.out::println);
-		
-		
+
 		// Sort Banks by Balance Descending
+
+//		map.values()
+//		   .stream()
+//		   .sorted(Comparator.comparingDouble(Bank::getBalance)
+//		           .reversed())
+//		   .forEach(System.out::println);
+
+		// Find Average Bank Balance City-Wise Using Java 8 Streams
+
+		Map<String, Double> averageBalanceCityWise = 
+				map.values()
+				.stream()
+				.collect(Collectors.groupingBy
+						(Bank::getCity, Collectors.averagingDouble
+								(Bank::getBalance)));
+
+		averageBalanceCityWise.forEach((city, average) -> 
+		System.out.println(city + " : " + average));
+
 		
-		map.values()
-		   .stream()
-		   .sorted(Comparator.comparingDouble(Bank::getBalance)
-		           .reversed())
-		   .forEach(System.out::println);
 		
 		
 	}
