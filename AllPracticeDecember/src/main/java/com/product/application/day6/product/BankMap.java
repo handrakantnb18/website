@@ -53,12 +53,25 @@ public class BankMap {
 
 		// Find Bank with Lowest Balance using Java 8 Streams
 
-		Optional<Bank> lowestBalance = map.values()
-				.stream()
-				.min(Comparator.comparingDouble
-						(Bank::getBalance));
+//		Optional<Bank> lowestBalance = map.values()
+//				.stream()
+//				.min(Comparator.comparingDouble
+//						(Bank::getBalance));
+//
+//		lowestBalance.ifPresent(System.out::println);
 
-		lowestBalance.ifPresent(System.out::println);
+		// Find Second-Highest Bank Balance Using Java 8 Streams
+
+		Optional<Double> secondHighestBalance = 
+				map.values()
+				.stream()
+				.map(Bank::getBalance)
+				.distinct()
+				.sorted(Comparator.reverseOrder())
+				.skip(1)
+				.findFirst();
+
+		secondHighestBalance.ifPresent(System.out::println);
 
 		
 		
