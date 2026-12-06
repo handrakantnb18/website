@@ -76,14 +76,22 @@ public class BankMap {
 		
 		// use distinct() before sorted() when finding the second-highest salary or balance
 		
-		Optional<Bank> secondHighestBank = map.values()
-		        .stream()
-		        .sorted(Comparator.comparingDouble(Bank::getBalance)
-		                .reversed())
-		        .skip(1)
-		        .findFirst();
-
-		secondHighestBank.ifPresent(System.out::println);
+//		Optional<Bank> secondHighestBank = map.values()
+//		        .stream()
+//		        .sorted(Comparator.comparingDouble(Bank::getBalance)
+//		                .reversed())
+//		        .skip(1)
+//		        .findFirst();
+//
+//		secondHighestBank.ifPresent(System.out::println);
+		
+		// Sort Banks by Balance Ascending Using Java 8 Streams
+		
+		map.values()
+		   .stream()
+		   .sorted(Comparator.comparingDouble(Bank::getBalance))
+		   .forEach(System.out::println);
+		
 		
 		
 	}
