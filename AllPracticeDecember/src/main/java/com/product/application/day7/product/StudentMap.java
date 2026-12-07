@@ -47,5 +47,19 @@ public class StudentMap {
 
 		// Create 10 Student objects using HashMap<Integer, Student>.
 
+		//Find student with the highest marks.
+		
+		 Student highestStudent = map.values()
+	                .stream()
+	                .max(Comparator.comparing(Student::getMarks))
+	                .orElse(null);
+
+	        System.out.println("Student with Highest Marks:");
+
+	        System.out.println(highestStudent);
+	        
+	        
+	        
+	        
 	}
 }
