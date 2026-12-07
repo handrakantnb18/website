@@ -115,15 +115,30 @@ public class StudentMap {
 		
 		 // Average marks city-wise
 
-        Map<String, Double> averageMarks = map.values()
+//        Map<String, Double> averageMarks = map.values()
+//                .stream()
+//                .collect(Collectors.groupingBy(
+//                        Student::getCity,
+//                        Collectors.averagingDouble(Student::getMarks)
+//                ));
+//
+//        averageMarks.forEach((city, avg) ->
+//                System.out.println(city + " = " + avg));
+        
+        // Group Students by Course using Java 8 Streams
+		
+        Map<String, List<Student>> groupedStudents = map.values()
                 .stream()
-                .collect(Collectors.groupingBy(
-                        Student::getCity,
-                        Collectors.averagingDouble(Student::getMarks)
-                ));
+                .collect(Collectors.groupingBy(Student::getCourse));
 
-        averageMarks.forEach((city, avg) ->
-                System.out.println(city + " = " + avg));
+        groupedStudents.forEach((course, students) -> {
+            System.out.println("Course: " + course);
+
+            students.forEach(s ->
+                    System.out.println(s.getName()));
+        });
+        
+        
         
         
 	}
