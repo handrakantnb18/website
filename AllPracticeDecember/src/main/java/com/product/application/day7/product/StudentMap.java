@@ -40,10 +40,10 @@ public class StudentMap {
 
 		// Display all students
 
-		for (Map.Entry<Integer, Student> entry : map.entrySet()) {
-
-			System.out.println(entry.getKey() + " = " + entry.getValue());
-		}
+//		for (Map.Entry<Integer, Student> entry : map.entrySet()) {
+//
+//			System.out.println(entry.getKey() + " = " + entry.getValue());
+//		}
 
 		// Create 10 Student objects using HashMap<Integer, Student>.
 
@@ -60,10 +60,25 @@ public class StudentMap {
 	        
 	        // Find the student with the lowest marks using Java 8 Streams.
 		
-	        Student lowestStudent = map.values()
-	                .stream()
-	                .min(Comparator.comparing(Student::getMarks))
-	                .orElse(null);
+//	        Student lowestStudent = map.values()
+//	                .stream()
+//	                .min(Comparator.comparing(Student::getMarks))
+//	                .orElse(null);
+//	        System.out.println(lowestStudent);
 	        
+		// Find the Second-Highest Marks using Java 8 Streams
+		
+		Double secondHighestMarks = map.values()
+		        .stream()
+		        .map(Student::getMarks)
+		        .distinct()
+		        .sorted(Comparator.reverseOrder())
+		        .skip(1)
+		        .findFirst()
+		        .orElse(null);
+
+		System.out.println("Second Highest Marks: " + secondHighestMarks);    
+		
+		
 	}
 }
