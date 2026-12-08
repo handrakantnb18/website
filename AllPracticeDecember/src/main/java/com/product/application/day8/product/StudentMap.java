@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import com.product.application.day7.product.Student;
+
 
 public class StudentMap {
 
@@ -132,19 +134,27 @@ public class StudentMap {
 
 	    // Group Students by Course using Java 8 Streams
 		
-      Map<String, List<Student>> groupedStudents = map.values()
-              .stream()
-              .collect(Collectors.groupingBy(Student::getCourse));
-
-      groupedStudents.forEach((course, students) -> {
-          System.out.println("Course: " + course);
-
-          students.forEach(s ->
-                  System.out.println(s.getName()));
-      });
+//      Map<String, List<Student>> groupedStudents = map.values()
+//              .stream()
+//              .collect(Collectors.groupingBy(Student::getCourse));
+//
+//      groupedStudents.forEach((course, students) -> {
+//          System.out.println("Course: " + course);
+//
+//          students.forEach(s ->
+//                  System.out.println(s.getName()));
+//      });
 
 		
-      
+		 // Group students by course
+
+        Map<String, List<Student>> groupedStudents = map.values()
+                .stream()
+                .collect(Collectors.groupingBy(Student::getCourse));
+        
+        System.out.println(groupedStudents);
+
+        
       
 	}
 }
