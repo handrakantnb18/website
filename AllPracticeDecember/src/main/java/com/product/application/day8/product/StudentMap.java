@@ -155,6 +155,16 @@ public class StudentMap {
         System.out.println(groupedStudents);
 
         
+     // Display grouped students
+
+        groupedStudents.forEach((course, students) -> {
+
+            System.out.println("\nCourse: " + course);
+
+            students.forEach(s ->
+                    System.out.println(s.getName()));
+        });
+        
       
 	}
 }
