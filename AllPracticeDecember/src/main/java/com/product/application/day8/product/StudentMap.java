@@ -62,13 +62,27 @@ public class StudentMap {
 	
         // Find the student with the lowest marks using Java 8 Streams.
 		
-        Student lowestStudent = map.values()
-                .stream()
-                .min(Comparator.comparing(Student::getMarks))
-                .orElse(null);
-        System.out.println(lowestStudent);
+//        Student lowestStudent = map.values()
+//                .stream()
+//                .min(Comparator.comparing(Student::getMarks))
+//                .orElse(null);
+//        System.out.println(lowestStudent);
 
-        
+	// Find the Second-Highest Marks using Java 8 Streams
+		
+		Double secondHighestMarks = map.values()
+		        .stream()
+		        .map(Student::getMarks)
+		        .distinct()
+		        .sorted(Comparator.reverseOrder())
+		        .skip(1)
+		        .findFirst()
+		        .orElse(null);
+
+		System.out.println("Second Highest Marks: " + secondHighestMarks);    
+	
+		
+		
 		
 	}
 }
