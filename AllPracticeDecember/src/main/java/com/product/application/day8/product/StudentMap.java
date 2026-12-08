@@ -4,7 +4,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.product.application.day7.product.Student;
 
 public class StudentMap {
 
@@ -52,15 +51,24 @@ public class StudentMap {
 		
 		//Find student with the highest marks.
 		
-		 Student highestStudent = map.values()
-	                .stream()
-	                .max(Comparator.comparing(Student::getMarks))
-	                .orElse(null);
-
-	        System.out.println("Student with Highest Marks:");
-
-	        System.out.println(highestStudent);
+//		 Student highestStudent = map.values()
+//	                .stream()
+//	                .max(Comparator.comparing(Student::getMarks))
+//	                .orElse(null);
+//
+//	        System.out.println("Student with Highest Marks:");
+//
+//	        System.out.println(highestStudent);
 	
+        // Find the student with the lowest marks using Java 8 Streams.
+		
+        Student lowestStudent = map.values()
+                .stream()
+                .min(Comparator.comparing(Student::getMarks))
+                .orElse(null);
+        System.out.println(lowestStudent);
+
+        
 		
 	}
 }
