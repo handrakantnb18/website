@@ -70,18 +70,31 @@ public class StudentMap {
 
 // Find the Second-Highest Marks using Java 8 Streams
 		
-		Double secondHighestMarks = map.values()
-		        .stream()
-		        .map(Student::getMarks)
-		        .distinct()
-		        .sorted(Comparator.reverseOrder())
-		        .skip(1)
-		        .findFirst()
-		        .orElse(null);
-
-		System.out.println("Second Highest Marks: " + secondHighestMarks);    
+//		Double secondHighestMarks = map.values()
+//		        .stream()
+//		        .map(Student::getMarks)
+//		        .distinct()
+//		        .sorted(Comparator.reverseOrder())
+//		        .skip(1)
+//		        .findFirst()
+//		        .orElse(null);
+//
+//		System.out.println("Second Highest Marks: " + secondHighestMarks);    
 	
-      
+		  // Find second-highest marks
+
+      Double secondHighestMarks = map.values()
+              .stream()
+              .map(Student::getMarks)
+              .distinct()
+              .sorted(Comparator.reverseOrder())
+              .skip(2)
+              .findFirst()
+              .orElse(null);
+
+      System.out.println("Second Highest Marks: " + secondHighestMarks);
+
+		
       
 	}
 }
