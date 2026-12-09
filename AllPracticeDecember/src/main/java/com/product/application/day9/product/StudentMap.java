@@ -48,9 +48,9 @@ public class StudentMap {
 //
 //			System.out.println(entry.getKey() + " = " + entry.getValue());
 //		}
-		
-		//Find student with the highest marks.
-		
+
+		// Find student with the highest marks.
+
 //		 Student highestStudent = map.values()
 //	                .stream()
 //	                .max(Comparator.comparing(Student::getMarks))
@@ -59,9 +59,9 @@ public class StudentMap {
 //	        System.out.println("Student with Highest Marks:");
 //
 //	        System.out.println(highestStudent);
-	
-		   // Find the student with the lowest marks using Java 8 Streams.
-		
+
+		// Find the student with the lowest marks using Java 8 Streams.
+
 //      Student lowestStudent = map.values()
 //              .stream()
 //              .min(Comparator.comparing(Student::getMarks))
@@ -69,7 +69,7 @@ public class StudentMap {
 //      System.out.println(lowestStudent);
 
 // Find the Second-Highest Marks using Java 8 Streams
-		
+
 //		Double secondHighestMarks = map.values()
 //		        .stream()
 //		        .map(Student::getMarks)
@@ -80,21 +80,25 @@ public class StudentMap {
 //		        .orElse(null);
 //
 //		System.out.println("Second Highest Marks: " + secondHighestMarks);    
-	
-		  // Find second-highest marks
 
-      Double secondHighestMarks = map.values()
-              .stream()
-              .map(Student::getMarks)
-              .distinct()
-              .sorted(Comparator.reverseOrder())
-              .skip(2)
-              .findFirst()
-              .orElse(null);
+		// Find second-highest marks
 
-      System.out.println("Second Highest Marks: " + secondHighestMarks);
+//      Double secondHighestMarks = map.values()
+//              .stream()
+//              .map(Student::getMarks)
+//              .distinct()
+//              .sorted(Comparator.reverseOrder())
+//              .skip(2)
+//              .findFirst()
+//              .orElse(null);
+//
+//      System.out.println("Second Highest Marks: " + secondHighestMarks);
+
+		// Find students with marks greater than 75 using Java 8 Streams.
+
+		map.values().stream().filter(s -> s.getMarks() > 75).forEach(System.out::println);
 
 		
-      
+		
 	}
 }
