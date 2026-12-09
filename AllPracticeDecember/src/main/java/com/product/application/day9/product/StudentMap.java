@@ -2,6 +2,7 @@ package com.product.application.day9.product;
 
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -109,12 +110,24 @@ public class StudentMap {
 
 		// Average marks city-wise
 
-		Map<String, Double> averageMarks = map.values().stream()
-				.collect(Collectors.groupingBy(Student::getCity, Collectors.averagingDouble(Student::getMarks)));
+//		Map<String, Double> averageMarks = map.values().stream()
+//				.collect(Collectors.groupingBy(Student::getCity, Collectors.averagingDouble(Student::getMarks)));
+//
+//		averageMarks.forEach((city, avg) -> System.out.println(city + " = " + avg));
 
-		averageMarks.forEach((city, avg) -> System.out.println(city + " = " + avg));
-
+    // Group Students by Course using Java 8 Streams
 		
+      Map<String, List<Student>> groupedStudents = map.values()
+              .stream()
+              .collect(Collectors.groupingBy(Student::getCourse));
+
+      groupedStudents.forEach((course, students) -> {
+          System.out.println("Course: " + course);
+
+          students.forEach(s ->
+                  System.out.println(s.getName()));
+      });
+
 		
 	}
 }
