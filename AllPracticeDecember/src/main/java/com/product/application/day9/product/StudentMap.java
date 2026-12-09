@@ -102,11 +102,19 @@ public class StudentMap {
 
 		// Find Average Marks City-Wise using Java 8 Streams
 
+//		Map<String, Double> averageMarks = map.values().stream()
+//				.collect(Collectors.groupingBy(Student::getCity, Collectors.averagingDouble(Student::getMarks)));
+//
+//		averageMarks.forEach((city, avg) -> System.out.println(city + " = " + avg));
+
+		// Average marks city-wise
+
 		Map<String, Double> averageMarks = map.values().stream()
 				.collect(Collectors.groupingBy(Student::getCity, Collectors.averagingDouble(Student::getMarks)));
 
 		averageMarks.forEach((city, avg) -> System.out.println(city + " = " + avg));
 
+		
 		
 	}
 }
