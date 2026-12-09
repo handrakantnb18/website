@@ -3,6 +3,7 @@ package com.product.application.day9.product;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.product.application.day7.product.Student;
 
@@ -96,9 +97,16 @@ public class StudentMap {
 
 		// Find students with marks greater than 75 using Java 8 Streams.
 
-		map.values().stream().filter(s -> s.getMarks() > 75).forEach(System.out::println);
+		// map.values().stream().filter(s -> s.getMarks() >
+		// 75).forEach(System.out::println);
 
-		
+		// Find Average Marks City-Wise using Java 8 Streams
+
+		Map<String, Double> averageMarks = map.values().stream()
+				.collect(Collectors.groupingBy(Student::getCity, Collectors.averagingDouble(Student::getMarks)));
+
+		averageMarks.forEach((city, avg) -> System.out.println(city + " = " + avg));
+
 		
 	}
 }
