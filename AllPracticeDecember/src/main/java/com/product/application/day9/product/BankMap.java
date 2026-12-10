@@ -49,20 +49,38 @@ public class BankMap {
 
 		// Find Bank with Highest Balance
 
-		Bank highestBank = map.values().stream().max((b1, b2) -> Double.compare(b1.getBalance(), b2.getBalance()))
-				.orElse(null);
+//		Bank highestBank = map.values().stream().max((b1, b2) -> Double.compare(b1.getBalance(), b2.getBalance()))
+//				.orElse(null);
+//
+//		System.out.println("Bank with Highest Balance:");
+//
+//		if (highestBank != null) {
+//			System.out.println("Bank ID : " + highestBank.getBid());
+//			System.out.println("Bank Name : " + highestBank.getBankName());
+//			System.out.println("Account Holder : " + highestBank.getAccountHolderName());
+//			System.out.println("Balance : " + highestBank.getBalance());
+//			System.out.println("City : " + highestBank.getCity());
+//		}
 
-		System.out.println("Bank with Highest Balance:");
 
-		if (highestBank != null) {
-			System.out.println("Bank ID : " + highestBank.getBid());
-			System.out.println("Bank Name : " + highestBank.getBankName());
-			System.out.println("Account Holder : " + highestBank.getAccountHolderName());
-			System.out.println("Balance : " + highestBank.getBalance());
-			System.out.println("City : " + highestBank.getCity());
+		// Find Bank with Lowest Balance
+
+		Bank lowestBank = map.values()
+		        .stream()
+		        .min((b1, b2) ->
+		                Double.compare(b1.getBalance(), b2.getBalance()))
+		        .orElse(null);
+
+		System.out.println("Bank with Lowest Balance:");
+
+		if (lowestBank != null) {
+		    System.out.println("Bank ID : " + lowestBank.getBid());
+		    System.out.println("Bank Name : " + lowestBank.getBankName());
+		    System.out.println("Account Holder : " + lowestBank.getAccountHolderName());
+		    System.out.println("Balance : " + lowestBank.getBalance());
+		    System.out.println("City : " + lowestBank.getCity());
 		}
 
-		
 		
 	}
 }
