@@ -40,14 +40,28 @@ public class BankMap {
 
 		// Display all Bank objects
 
-		for (Map.Entry<Integer, Bank> entry : map.entrySet()) {
+//		for (Map.Entry<Integer, Bank> entry : map.entrySet()) {
+//
+//			System.out.println("Key : " + entry.getKey());
+//			System.out.println("Bank Details : " + entry.getValue());
+//			System.out.println("--------------------------------");
+//		}
 
-			System.out.println("Key : " + entry.getKey());
-			System.out.println("Bank Details : " + entry.getValue());
-			System.out.println("--------------------------------");
+		// Find Bank with Highest Balance
+
+		Bank highestBank = map.values().stream().max((b1, b2) -> Double.compare(b1.getBalance(), b2.getBalance()))
+				.orElse(null);
+
+		System.out.println("Bank with Highest Balance:");
+
+		if (highestBank != null) {
+			System.out.println("Bank ID : " + highestBank.getBid());
+			System.out.println("Bank Name : " + highestBank.getBankName());
+			System.out.println("Account Holder : " + highestBank.getAccountHolderName());
+			System.out.println("Balance : " + highestBank.getBalance());
+			System.out.println("City : " + highestBank.getCity());
 		}
 
-		
 		
 		
 	}
