@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.product.application.day9.product.Bank;
 
@@ -91,19 +92,33 @@ public class BankMap {
 
 	// Find the Second-Highest Bank Balance
 		
-		Optional<Double> secondHighestBalance = 
-				map.values()
-				.stream()
-				.map(Bank::getBalance).distinct()
-				.sorted(Comparator.reverseOrder())
-				.skip(1)
-				.findFirst();
-
-		System.out.println("Second Highest Bank Balance:");
-
-		secondHighestBalance.ifPresent(System.out::println);
+//		Optional<Double> secondHighestBalance = 
+//				map.values()
+//				.stream()
+//				.map(Bank::getBalance).distinct()
+//				.sorted(Comparator.reverseOrder())
+//				.skip(1)
+//				.findFirst();
+//
+//		System.out.println("Second Highest Bank Balance:");
+//
+//		secondHighestBalance.ifPresent(System.out::println);
 	
-		
+		// Find Average Bank Balance City-wise
+
+		Map<String, Double> averageBalance = map.values()
+		        .stream()
+		        .collect(Collectors.groupingBy(
+		                Bank::getCity,
+		                Collectors.averagingDouble(Bank::getBalance)
+		        ));
+
+		System.out.println("Average Bank Balance City-wise:");
+
+		averageBalance.forEach((city, average) -> {
+		    System.out.println(city + " : " + average);
+		});
+
 		
 	}
 }
