@@ -1,7 +1,9 @@
 package com.product.application.day10.product;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import com.product.application.day9.product.Bank;
 
@@ -71,23 +73,37 @@ public class BankMap {
 		
 		// Find Bank with Lowest Balance
 
-		Bank lowestBank = map.values()
-		        .stream()
-		        .min((b1, b2) ->
-		                Double.compare(b1.getBalance(), b2.getBalance()))
-		        .orElse(null);
-
-		System.out.println("Bank with Lowest Balance:");
-
-		if (lowestBank != null) {
-		    System.out.println("Bank ID : " + lowestBank.getBid());
-		    System.out.println("Bank Name : " + lowestBank.getBankName());
-		    System.out.println("Account Holder : " + lowestBank.getAccountHolderName());
-		    System.out.println("Balance : " + lowestBank.getBalance());
-		    System.out.println("City : " + lowestBank.getCity());
-		}
+//		Bank lowestBank = map.values()
+//		        .stream()
+//		        .min((b1, b2) ->
+//		                Double.compare(b1.getBalance(), b2.getBalance()))
+//		        .orElse(null);
+//
+//		System.out.println("Bank with Lowest Balance:");
+//
+//		if (lowestBank != null) {
+//		    System.out.println("Bank ID : " + lowestBank.getBid());
+//		    System.out.println("Bank Name : " + lowestBank.getBankName());
+//		    System.out.println("Account Holder : " + lowestBank.getAccountHolderName());
+//		    System.out.println("Balance : " + lowestBank.getBalance());
+//		    System.out.println("City : " + lowestBank.getCity());
+//		}
 
 		
+		// Find the Second-Highest Bank Balance
+		
+		Optional<Double> secondHighestBalance = 
+				map.values()
+				.stream()
+				.map(Bank::getBalance).distinct()
+				.sorted(Comparator.reverseOrder())
+				.skip(1)
+				.findFirst();
+
+		System.out.println("Second Highest Bank Balance:");
+
+		secondHighestBalance.ifPresent(System.out::println);
+
 		
 		
 	}
