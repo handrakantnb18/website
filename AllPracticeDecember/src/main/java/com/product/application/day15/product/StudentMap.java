@@ -48,7 +48,7 @@ public class StudentMap {
 //		}
 
 		// Find the Student with the Highest Marks Using Java 8 Streams
-		
+
 //		Optional<Student> highestStudent = map.values()
 //				.stream()
 //				.max(Comparator.comparing(Student::getMarks));
@@ -57,28 +57,36 @@ public class StudentMap {
 //		System.out.println("Highest Marks Student: " + student));
 
 		// Find the Student with the Lowest Marks Using Java 8 Streams
-		
+
 //		Optional<Student> lowestStudent = map.values()
 //                .stream()
 //                .min(Comparator.comparing(Student::getMarks));
 //
 //        lowestStudent.ifPresent(student ->
 //                System.out.println("Lowest Marks Student: " + student));
-        
-        // Find the Second-Highest Marks Using Java 8 Streams
-        
-		 Optional<Double> secondHighest = map.values()
-	                .stream()
-	                .map(Student::getMarks)
-	                .distinct()
-	                .sorted(Comparator.reverseOrder())
-	                .skip(1)
-	                .findFirst();
 
-	        System.out.println("Second Highest Marks: "
-	                + secondHighest.orElse(null));
-		   
+		// Find the Second-Highest Marks Using Java 8 Streams
+
+//		 Optional<Double> secondHighest = map.values()
+//	                .stream()
+//	                .map(Student::getMarks)
+//	                .distinct()
+//	                .sorted(Comparator.reverseOrder())
+//	                .skip(1)
+//	                .findFirst();
+//
+//	        System.out.println("Second Highest Marks: "
+//	                + secondHighest.orElse(null));
+
+		// Sort students by marks ascending
 		
+		map.values()
+		.stream()
+		.sorted(Comparator.comparing(Student::getMarks))
+				.forEach(student -> 
+				System.out.println(student.getName() +
+						" = " + student.getMarks()));
+
 		
 	}
 }
