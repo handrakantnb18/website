@@ -2,8 +2,10 @@ package com.product.application.day15.product;
 
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class StudentMap {
 
@@ -98,15 +100,28 @@ public class StudentMap {
 //		
 
 		// Find students whose marks are greater than 75
-		
-		map.values()
-		.stream()
-		.filter(student -> student.getMarks() > 75)
-				.forEach(student -> 
-				System.out.println(student.getName() 
-						+ " = " + student.getMarks()));
-		
-		
+
+//		map.values()
+//		.stream()
+//		.filter(student -> student.getMarks() > 75)
+//				.forEach(student -> 
+//				System.out.println(student.getName() 
+//						+ " = " + student.getMarks()));
+
+		// Find duplicate student names
+
+		List<String> duplicate = map.values()
+				.stream()
+				.collect(Collectors.groupingBy
+						(Student::getName, 
+								Collectors.counting()))
+				.entrySet()
+				.stream()
+				.filter(entry -> entry.getValue() > 1)
+				.map(Map.Entry::getKey)
+				.collect(Collectors.toList());
+
+		System.out.println(duplicate);
 
 	}
 }
