@@ -93,14 +93,25 @@ public class StudentMap {
 
 		// Sort students by marks Descending
 
+//		map.values()
+//		.stream()
+//		.sorted(Comparator.comparing(Student::getMarks).reversed())
+//				.forEach(student -> 
+//				System.out.println(student.getName() + 
+//						" = " + student.getMarks()));
+//		
+
+		// Find students whose marks are greater than 85
+
 		map.values()
 		.stream()
-		.sorted(Comparator.comparing(Student::getMarks).reversed())
+		.filter(student -> student.getMarks() > 85)
 				.forEach(student -> 
-				System.out.println(student.getName() + 
-						" = " + student.getMarks()));
-		
+				System.out.println(student.getName() 
+						+ " = " + student.getMarks()));
 
+		
+		
 		
 	}
 }
