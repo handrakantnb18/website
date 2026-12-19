@@ -1,7 +1,9 @@
 package com.product.application.day18.product;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import com.product.application.day15.product.Student;
 
@@ -43,11 +45,19 @@ public class StudentMap {
 
 		// Display all students
 
-		for (Map.Entry<Integer, Student> entry : map.entrySet()) {
-			System.out.println(entry.getKey() + " = " + entry.getValue());
-		}
+//		for (Map.Entry<Integer, Student> entry : map.entrySet()) {
+//			System.out.println(entry.getKey() + " = " + entry.getValue());
+//		}
 
-		
+		// Find the Student with the Highest Marks Using Java 8 Streams
+
+		Optional<Student> highestStudent = map.values()
+				.stream()
+				.max(Comparator.comparing(Student::getMarks));
+
+		highestStudent.ifPresent(student -> 
+		System.out.println("Highest Marks Student: " + student));
+
 		
 	}
 }
