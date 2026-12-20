@@ -50,12 +50,21 @@ public class StudentMap {
 
 		// Find the Student with the Highest Marks Using Java 8 Streams
 
-		Optional<Student> highestStudent = map.values()
-				.stream()
-				.max(Comparator.comparing(Student::getMarks));
+//		Optional<Student> highestStudent = map.values()
+//				.stream()
+//				.max(Comparator.comparing(Student::getMarks));
+//
+//		highestStudent.ifPresent(student -> 
+//		System.out.println("Highest Marks Student: " + student));
 
-		highestStudent.ifPresent(student -> 
-		System.out.println("Highest Marks Student: " + student));
+		// Find the Student with the Lowest Marks Using Java 8 Streams
+
+		Optional<Student> lowestStudent = map.values()
+                .stream()
+                .min(Comparator.comparing(Student::getMarks));
+
+        lowestStudent.ifPresent(student ->
+                System.out.println("Lowest Marks Student: " + student));
 
 		
 	}
