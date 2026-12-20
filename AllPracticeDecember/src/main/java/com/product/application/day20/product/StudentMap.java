@@ -81,12 +81,22 @@ public class StudentMap {
 
 		// Sort students by marks ascending
 
+//		map.values()
+//		.stream()
+//		.sorted(Comparator.comparing(Student::getMarks))
+//				.forEach(student -> 
+//				System.out.println(student.getName() +
+//						" = " + student.getMarks()));
+
+		// Sort students by marks Descending
+
 		map.values()
 		.stream()
-		.sorted(Comparator.comparing(Student::getMarks))
+		.sorted(Comparator.comparing(Student::getMarks).reversed())
 				.forEach(student -> 
-				System.out.println(student.getName() +
+				System.out.println(student.getName() + 
 						" = " + student.getMarks()));
+		
 
 		
 	}
