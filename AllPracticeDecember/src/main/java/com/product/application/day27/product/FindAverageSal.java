@@ -2,7 +2,7 @@ package com.product.application.day27.product;
 
 import java.util.*;
 
-// 4. Find the average salary
+// Find the average salary
 
 public class FindAverageSal {
 
