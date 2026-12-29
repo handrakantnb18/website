@@ -80,38 +80,38 @@ public class EmployeeMap {
 
 		// Count employees department-wise
 		
-		Map<String, Long> result = map.values().stream()
-			    .collect(Collectors.groupingBy(
-			        Employee::getDepartment,
-			        Collectors.counting()
-			    ));
-
-			result.forEach((department, count) ->
-			    System.out.println(department + " : " + count)
-			);
+//		Map<String, Long> result = map.values().stream()
+//			    .collect(Collectors.groupingBy(
+//			        Employee::getDepartment,
+//			        Collectors.counting()
+//			    ));
+//
+//			result.forEach((department, count) ->
+//			    System.out.println(department + " : " + count)
+//			);
 
 		// Find employees working in Pune
 		
-//		map.values().stream()
-//	    .filter(e -> e.getCity().equalsIgnoreCase("Pune"))
-//	    .forEach(e -> System.out.println(e.getName()));
-//		
-//		Map<String, Optional<Employee>> result =
-//			    map.values().stream()
-//			        .collect(Collectors.groupingBy(
-//			            Employee::getDepartment,
-//			            Collectors.maxBy(
-//			                Comparator.comparingDouble(Employee::getSalary)
-//			            )
-//			        ));
-//
-//			result.forEach((department, employee) ->
-//			    employee.ifPresent(e ->
-//			        System.out.println(
-//			            department + " : " + e.getName() + " : " + e.getSalary()
-//			        )
-//			    )
-//			);
+		map.values().stream()
+	    .filter(e -> e.getCity().equalsIgnoreCase("Pune"))
+	    .forEach(e -> System.out.println(e.getName()));
+		
+		Map<String, Optional<Employee>> result =
+			    map.values().stream()
+			        .collect(Collectors.groupingBy(
+			            Employee::getDepartment,
+			            Collectors.maxBy(
+			                Comparator.comparingDouble(Employee::getSalary)
+			            )
+			        ));
+
+			result.forEach((department, employee) ->
+			    employee.ifPresent(e ->
+			        System.out.println(
+			            department + " : " + e.getName() + " : " + e.getSalary()
+			        )
+			    )
+			);
 		
 		// 
 	
