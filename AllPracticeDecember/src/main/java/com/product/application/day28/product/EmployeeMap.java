@@ -68,27 +68,27 @@ public class EmployeeMap {
 //		
 		// Find average salary city-wise
 		
-		Map<String, Double> result = map.values().stream()
-			    .collect(Collectors.groupingBy(
-			        Employee::getCity,
-			        Collectors.averagingDouble(Employee::getSalary)
-			    ));
-
-			result.forEach((city, average) ->
-			    System.out.println(city + " : " + average)
-			);
+//		Map<String, Double> result = map.values().stream()
+//			    .collect(Collectors.groupingBy(
+//			        Employee::getCity,
+//			        Collectors.averagingDouble(Employee::getSalary)
+//			    ));
+//
+//			result.forEach((city, average) ->
+//			    System.out.println(city + " : " + average)
+//			);
 
 		// Count employees department-wise
 		
-//		Map<String, Long> result = map.values().stream()
-//			    .collect(Collectors.groupingBy(
-//			        Employee::getDepartment,
-//			        Collectors.counting()
-//			    ));
-//
-//			result.forEach((department, count) ->
-//			    System.out.println(department + " : " + count)
-//			);
+		Map<String, Long> result = map.values().stream()
+			    .collect(Collectors.groupingBy(
+			        Employee::getDepartment,
+			        Collectors.counting()
+			    ));
+
+			result.forEach((department, count) ->
+			    System.out.println(department + " : " + count)
+			);
 
 		// Find employees working in Pune
 		
