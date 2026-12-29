@@ -48,22 +48,22 @@ public class EmployeeMap {
 			
 		// Find the second-highest salary
 		
-		Optional<Employee> secondHighest = map.values().stream()
-			    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
-			    .skip(1)
-			    .findFirst();
-
-			secondHighest.ifPresent(e ->
-			    System.out.println(e.getName() + " : " + e.getSalary())
-			);
+//		Optional<Employee> secondHighest = map.values().stream()
+//			    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+//			    .skip(1)
+//			    .findFirst();
+//
+//			secondHighest.ifPresent(e ->
+//			    System.out.println(e.getName() + " : " + e.getSalary())
+//			);
 
 		// Sort employees by salary ascending
 		
-//		map.values().stream()
-//	    .sorted(Comparator.comparingDouble(Employee::getSalary))
-//	    .forEach(e ->
-//	        System.out.println(e.getName() + " : " + e.getSalary())
-//	    );
+		map.values().stream()
+	    .sorted(Comparator.comparingDouble(Employee::getSalary))
+	    .forEach(e ->
+	        System.out.println(e.getName() + " : " + e.getSalary())
+	    );
 		
 		// Find average salary city-wise
 		
