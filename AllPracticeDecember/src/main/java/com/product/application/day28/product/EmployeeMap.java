@@ -39,23 +39,23 @@ public class EmployeeMap {
 
 		// Find the employee with the highest salary
 		
-		Optional<Employee> highest = map.values().stream()
-			    .max(Comparator.comparingDouble(Employee::getSalary));
-
-			highest.ifPresent(e ->
-			    System.out.println(e.getName() + " : " + e.getSalary())
-			);
+//		Optional<Employee> highest = map.values().stream()
+//			    .max(Comparator.comparingDouble(Employee::getSalary));
+//
+//			highest.ifPresent(e ->
+//			    System.out.println(e.getName() + " : " + e.getSalary())
+//			);
 			
 		// Find the second-highest salary
 		
-//		Optional<Employee> secondHighest = map.values().stream()
-//			    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
-//			    .skip(1)
-//			    .findFirst();
-//
-//			secondHighest.ifPresent(e ->
-//			    System.out.println(e.getName() + " : " + e.getSalary())
-//			);
+		Optional<Employee> secondHighest = map.values().stream()
+			    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+			    .skip(1)
+			    .findFirst();
+
+			secondHighest.ifPresent(e ->
+			    System.out.println(e.getName() + " : " + e.getSalary())
+			);
 
 		// Sort employees by salary ascending
 		
