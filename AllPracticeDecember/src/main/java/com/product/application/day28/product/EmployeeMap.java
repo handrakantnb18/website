@@ -31,20 +31,20 @@ public class EmployeeMap {
 
 		// Find employees earning salary greater than 50,000
 		
-		map.values().stream()
-	    .filter(e -> e.getSalary() > 50000)
-	    .forEach(e -> System.out.println(
-	        e.getName() + " : " + e.getSalary()
-	    ));
+//		map.values().stream()
+//	    .filter(e -> e.getSalary() > 50000)
+//	    .forEach(e -> System.out.println(
+//	        e.getName() + " : " + e.getSalary()
+//	    ));
 
 		// Find the employee with the highest salary
 		
-//		Optional<Employee> highest = map.values().stream()
-//			    .max(Comparator.comparingDouble(Employee::getSalary));
-//
-//			highest.ifPresent(e ->
-//			    System.out.println(e.getName() + " : " + e.getSalary())
-//			);
+		Optional<Employee> highest = map.values().stream()
+			    .max(Comparator.comparingDouble(Employee::getSalary));
+
+			highest.ifPresent(e ->
+			    System.out.println(e.getName() + " : " + e.getSalary())
+			);
 			
 		// Find the second-highest salary
 		
