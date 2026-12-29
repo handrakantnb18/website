@@ -1,6 +1,7 @@
 package com.product.application.day28.product;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class EmployeeMap {
 
@@ -59,23 +60,23 @@ public class EmployeeMap {
 
 		// Sort employees by salary ascending
 		
-		map.values().stream()
-	    .sorted(Comparator.comparingDouble(Employee::getSalary))
-	    .forEach(e ->
-	        System.out.println(e.getName() + " : " + e.getSalary())
-	    );
-		
+//		map.values().stream()
+//	    .sorted(Comparator.comparingDouble(Employee::getSalary))
+//	    .forEach(e ->
+//	        System.out.println(e.getName() + " : " + e.getSalary())
+//	    );
+//		
 		// Find average salary city-wise
 		
-//		Map<String, Double> result = map.values().stream()
-//			    .collect(Collectors.groupingBy(
-//			        Employee::getCity,
-//			        Collectors.averagingDouble(Employee::getSalary)
-//			    ));
-//
-//			result.forEach((city, average) ->
-//			    System.out.println(city + " : " + average)
-//			);
+		Map<String, Double> result = map.values().stream()
+			    .collect(Collectors.groupingBy(
+			        Employee::getCity,
+			        Collectors.averagingDouble(Employee::getSalary)
+			    ));
+
+			result.forEach((city, average) ->
+			    System.out.println(city + " : " + average)
+			);
 
 		// Count employees department-wise
 		
