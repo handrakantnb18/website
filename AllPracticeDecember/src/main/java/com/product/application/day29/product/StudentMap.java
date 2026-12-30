@@ -63,29 +63,29 @@ public class StudentMap {
 //		
 		// Find average marks city-wise
 		
-		Map<String, Double> result = students.values().stream()
-			    .collect(Collectors.groupingBy(
-			        Student::getCity,
-			        Collectors.averagingDouble(Student::getMarks)
-			    ));
-
-			result.forEach((city, avg) ->
-			    System.out.println(city + " : " + avg)
-			);
+//		Map<String, Double> result = students.values().stream()
+//			    .collect(Collectors.groupingBy(
+//			        Student::getCity,
+//			        Collectors.averagingDouble(Student::getMarks)
+//			    ));
+//
+//			result.forEach((city, avg) ->
+//			    System.out.println(city + " : " + avg)
+//			);
 
 		// Group students by course
 		
-//		Map<String, List<Student>> result =
-//			    students.values().stream()
-//			        .collect(Collectors.groupingBy(Student::getCourse));
-//
-//			result.forEach((course, list) -> {
-//			    System.out.println("Course: " + course);
-//
-//			    list.forEach(s ->
-//			        System.out.println(s.getName())
-//			    );
-//			});
+		Map<String, List<Student>> result =
+			    students.values().stream()
+			        .collect(Collectors.groupingBy(Student::getCourse));
+
+			result.forEach((course, list) -> {
+			    System.out.println("Course: " + course);
+
+			    list.forEach(s ->
+			        System.out.println(s.getName())
+			    );
+			});
 
 		// Count students gender-wise
 		
