@@ -1,6 +1,7 @@
 package com.product.application.day29.product;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class StudentMap {
 
@@ -54,23 +55,23 @@ public class StudentMap {
 
 		// Find students scoring greater than 75
 		
-		students.values().stream()
-	    .filter(s -> s.getMarks() > 75)
-	    .forEach(s ->
-	        System.out.println(s.getName() + " : " + s.getMarks())
-	    );
-		
+//		students.values().stream()
+//	    .filter(s -> s.getMarks() > 75)
+//	    .forEach(s ->
+//	        System.out.println(s.getName() + " : " + s.getMarks())
+//	    );
+//		
 		// Find average marks city-wise
 		
-//		Map<String, Double> result = students.values().stream()
-//			    .collect(Collectors.groupingBy(
-//			        Student::getCity,
-//			        Collectors.averagingDouble(Student::getMarks)
-//			    ));
-//
-//			result.forEach((city, avg) ->
-//			    System.out.println(city + " : " + avg)
-//			);
+		Map<String, Double> result = students.values().stream()
+			    .collect(Collectors.groupingBy(
+			        Student::getCity,
+			        Collectors.averagingDouble(Student::getMarks)
+			    ));
+
+			result.forEach((city, avg) ->
+			    System.out.println(city + " : " + avg)
+			);
 
 		// Group students by course
 		
