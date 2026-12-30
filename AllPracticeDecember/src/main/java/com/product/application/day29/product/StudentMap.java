@@ -43,22 +43,22 @@ public class StudentMap {
 
 		// Find the second-highest marks
 		
-		Optional<Double> result = students.values().stream()
-			    .map(Student::getMarks)
-			    .distinct()
-			    .sorted(Comparator.reverseOrder())
-			    .skip(1)
-			    .findFirst();
-
-			System.out.println(result.orElse(0.0));
+//		Optional<Double> result = students.values().stream()
+//			    .map(Student::getMarks)
+//			    .distinct()
+//			    .sorted(Comparator.reverseOrder())
+//			    .skip(1)
+//			    .findFirst();
+//
+//			System.out.println(result.orElse(0.0));
 
 		// Find students scoring greater than 75
 		
-//		students.values().stream()
-//	    .filter(s -> s.getMarks() > 75)
-//	    .forEach(s ->
-//	        System.out.println(s.getName() + " : " + s.getMarks())
-//	    );
+		students.values().stream()
+	    .filter(s -> s.getMarks() > 75)
+	    .forEach(s ->
+	        System.out.println(s.getName() + " : " + s.getMarks())
+	    );
 		
 		// Find average marks city-wise
 		
