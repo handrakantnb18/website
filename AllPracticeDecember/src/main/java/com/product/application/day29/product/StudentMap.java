@@ -75,29 +75,29 @@ public class StudentMap {
 
 		// Group students by course
 		
-		Map<String, List<Student>> result =
-			    students.values().stream()
-			        .collect(Collectors.groupingBy(Student::getCourse));
-
-			result.forEach((course, list) -> {
-			    System.out.println("Course: " + course);
-
-			    list.forEach(s ->
-			        System.out.println(s.getName())
-			    );
-			});
+//		Map<String, List<Student>> result =
+//			    students.values().stream()
+//			        .collect(Collectors.groupingBy(Student::getCourse));
+//
+//			result.forEach((course, list) -> {
+//			    System.out.println("Course: " + course);
+//
+//			    list.forEach(s ->
+//			        System.out.println(s.getName())
+//			    );
+//			});
 
 		// Count students gender-wise
 		
-//		Map<String, Long> result = students.values().stream()
-//			    .collect(Collectors.groupingBy(
-//			        Student::getGender,
-//			        Collectors.counting()
-//			    ));
-//
-//			result.forEach((gender, count) ->
-//			    System.out.println(gender + " : " + count)
-//			);
+		Map<String, Long> result = students.values().stream()
+			    .collect(Collectors.groupingBy(
+			        Student::getGender,
+			        Collectors.counting()
+			    ));
+
+			result.forEach((gender, count) ->
+			    System.out.println(gender + " : " + count)
+			);
 		
 		
 	}
