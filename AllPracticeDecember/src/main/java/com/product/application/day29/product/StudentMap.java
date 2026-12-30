@@ -34,23 +34,23 @@ public class StudentMap {
 	
 		// Find the student with highest marks
 		
-		Optional<Student> result = students.values().stream()
-			    .max(Comparator.comparingDouble(Student::getMarks));
-
-			result.ifPresent(s ->
-			    System.out.println(s.getName() + " : " + s.getMarks())
-			);
+//		Optional<Student> result = students.values().stream()
+//			    .max(Comparator.comparingDouble(Student::getMarks));
+//
+//			result.ifPresent(s ->
+//			    System.out.println(s.getName() + " : " + s.getMarks())
+//			);
 
 		// Find the second-highest marks
 		
-//		Optional<Double> result = students.values().stream()
-//			    .map(Student::getMarks)
-//			    .distinct()
-//			    .sorted(Comparator.reverseOrder())
-//			    .skip(1)
-//			    .findFirst();
-//
-//			System.out.println(result.orElse(0.0));
+		Optional<Double> result = students.values().stream()
+			    .map(Student::getMarks)
+			    .distinct()
+			    .sorted(Comparator.reverseOrder())
+			    .skip(1)
+			    .findFirst();
+
+			System.out.println(result.orElse(0.0));
 
 		// Find students scoring greater than 75
 		
