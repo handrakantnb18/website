@@ -62,29 +62,29 @@ public class BankMap {
 		
 		// Calculate average balance city-wise
 		
-		Map<String, Double> result = banks.values().stream()
-			    .collect(Collectors.groupingBy(
-			        Bank::getCity,
-			        Collectors.averagingDouble(Bank::getBalance)
-			    ));
-
-			result.forEach((city, average) ->
-			    System.out.println(city + " : " + average)
-			);
+//		Map<String, Double> result = banks.values().stream()
+//			    .collect(Collectors.groupingBy(
+//			        Bank::getCity,
+//			        Collectors.averagingDouble(Bank::getBalance)
+//			    ));
+//
+//			result.forEach((city, average) ->
+//			    System.out.println(city + " : " + average)
+//			);
 
 		// Group customers by account type
 		
-//		Map<String, List<Bank>> result =
-//			    banks.values().stream()
-//			        .collect(Collectors.groupingBy(Bank::getAccountType));
-//
-//			result.forEach((type, list) -> {
-//			    System.out.println("Account Type: " + type);
-//
-//			    list.forEach(b ->
-//			        System.out.println(b.getName())
-//			    );
-//			});
+		Map<String, List<Bank>> result =
+			    banks.values().stream()
+			        .collect(Collectors.groupingBy(Bank::getAccountType));
+
+			result.forEach((type, list) -> {
+			    System.out.println("Account Type: " + type);
+
+			    list.forEach(b ->
+			        System.out.println(b.getName())
+			    );
+			});
 
 		// Calculate total bank balance branch-wise
 		
