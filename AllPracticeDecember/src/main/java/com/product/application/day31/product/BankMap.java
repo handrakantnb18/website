@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.product.application.day30.product.Bank;
 
@@ -56,12 +57,24 @@ public class BankMap {
 
 	// Find bank customers having balance greater than 50,000
 		
-		banks.values().stream()
-	    .filter(b -> b.getBalance() > 50000)
-	    .forEach(b ->
-	        System.out.println(b.getName() + " : " + b.getBalance())
-	    );
+//		banks.values().stream()
+//	    .filter(b -> b.getBalance() > 50000)
+//	    .forEach(b ->
+//	        System.out.println(b.getName() + " : " + b.getBalance())
+//	    );
 	
+	// Calculate average balance city-wise
+		
+		Map<String, Double> result = banks.values().stream()
+			    .collect(Collectors.groupingBy(
+			        Bank::getCity,
+			        Collectors.averagingDouble(Bank::getBalance)
+			    ));
+
+			result.forEach((city, average) ->
+			    System.out.println(city + " : " + average)
+			);
+
 		
 		
 	}
