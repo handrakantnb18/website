@@ -44,16 +44,25 @@ public class BankMap {
 
 // Find the second-highest bank balance
 		
-		Optional<Double> result = banks.values().stream()
-			    .map(Bank::getBalance)
-			    .distinct()
-			    .sorted(Comparator.reverseOrder())
-			    .skip(1)
-			    .findFirst();
+//		Optional<Double> result = banks.values().stream()
+//			    .map(Bank::getBalance)
+//			    .distinct()
+//			    .sorted(Comparator.reverseOrder())
+//			    .skip(1)
+//			    .findFirst();
+//
+//			System.out.println("Second Highest Balance: " +
+//			        result.orElse(0.0));
 
-			System.out.println("Second Highest Balance: " +
-			        result.orElse(0.0));
-
+	// Find bank customers having balance greater than 50,000
+		
+		banks.values().stream()
+	    .filter(b -> b.getBalance() > 50000)
+	    .forEach(b ->
+	        System.out.println(b.getName() + " : " + b.getBalance())
+	    );
+	
+		
 		
 	}
 }
