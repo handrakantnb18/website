@@ -2,6 +2,7 @@ package com.product.application.day31.product;
 
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -65,17 +66,31 @@ public class BankMap {
 	
 	// Calculate average balance city-wise
 		
-		Map<String, Double> result = banks.values().stream()
-			    .collect(Collectors.groupingBy(
-			        Bank::getCity,
-			        Collectors.averagingDouble(Bank::getBalance)
-			    ));
+//		Map<String, Double> result = banks.values().stream()
+//			    .collect(Collectors.groupingBy(
+//			        Bank::getCity,
+//			        Collectors.averagingDouble(Bank::getBalance)
+//			    ));
+//
+//			result.forEach((city, average) ->
+//			    System.out.println(city + " : " + average)
+//			);
 
-			result.forEach((city, average) ->
-			    System.out.println(city + " : " + average)
-			);
 
+	// Group customers by account type
 		
+		Map<String, List<Bank>> result =
+			    banks.values().stream()
+			        .collect(Collectors.groupingBy(Bank::getAccountType));
+
+			result.forEach((type, list) -> {
+			    System.out.println("Account Type: " + type);
+
+			    list.forEach(b ->
+			        System.out.println(b.getName())
+			    );
+			});
+
 		
 	}
 }
