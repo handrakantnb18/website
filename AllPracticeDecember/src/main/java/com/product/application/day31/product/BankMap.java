@@ -79,18 +79,29 @@ public class BankMap {
 
 	// Group customers by account type
 		
-		Map<String, List<Bank>> result =
-			    banks.values().stream()
-			        .collect(Collectors.groupingBy(Bank::getAccountType));
+//		Map<String, List<Bank>> result =
+//			    banks.values().stream()
+//			        .collect(Collectors.groupingBy(Bank::getAccountType));
+//
+//			result.forEach((type, list) -> {
+//			    System.out.println("Account Type: " + type);
+//
+//			    list.forEach(b ->
+//			        System.out.println(b.getName())
+//			    );
+//			});
 
-			result.forEach((type, list) -> {
-			    System.out.println("Account Type: " + type);
+		// Calculate total bank balance branch-wise
+		
+				Map<String, Double> result = banks.values().stream()
+					    .collect(Collectors.groupingBy(
+					        Bank::getBranch,
+					        Collectors.summingDouble(Bank::getBalance)
+					    ));
 
-			    list.forEach(b ->
-			        System.out.println(b.getName())
-			    );
-			});
-
+					result.forEach((branch, total) ->
+					    System.out.println(branch + " : " + total)
+					);
 		
 	}
 }
