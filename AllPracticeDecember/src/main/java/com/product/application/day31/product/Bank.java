@@ -32,7 +32,78 @@ public class Bank {
 		this.email = email;
 		this.ifsc = ifsc;
 	}
-	
+
+	// Bank class – Common model -- We will use these 8 variables in our Bank class
+
+	@Override
+	public String toString() {
+		return "Bank [id=" + id + ", name=" + name + ", balance=" + balance + ", branch=" + branch + ", city=" + city
+				+ ", accountType=" + accountType + ", email=" + email + ", ifsc=" + ifsc + "]";
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public Double getBalance() {
+		return balance;
+	}
+
+	public void setBalance(Double balance) {
+		this.balance = balance;
+	}
+
+	public String getBranch() {
+		return branch;
+	}
+
+	public void setBranch(String branch) {
+		this.branch = branch;
+	}
+
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getAccountType() {
+		return accountType;
+	}
+
+	public void setAccountType(String accountType) {
+		this.accountType = accountType;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getIfsc() {
+		return ifsc;
+	}
+
+	public void setIfsc(String ifsc) {
+		this.ifsc = ifsc;
+	}
 	
 	
 	
